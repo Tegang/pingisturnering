@@ -90,15 +90,18 @@
         return;
       }
     
-      console.log('CAST: Försöker skicka data till Chromecast');
+      const meddelande = JSON.stringify(senasteTurneringsData);
+    
+      console.log('CAST: Meddelandets storlek:', meddelande.length, 'tecken');
     
       session.sendMessage(
         NAMESPACE,
-        JSON.stringify(senasteTurneringsData)
+        meddelande
       ).then(function() {
-        console.log('CAST: Meddelandet skickades till Chromecast');
+        console.log('CAST: Meddelandet skickades!');
       }).catch(function(error) {
         console.error('CAST: Sändningsfel:', error);
+        console.error('CAST: Felmeddelande:', error.message);
       });
     }
 
