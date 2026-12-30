@@ -92,14 +92,17 @@
 
     // Ta emot turneringsdata från Apps Script-appen.
     window.addEventListener('message', function(event) {
-      console.log('CAST: Meddelande mottaget från iframe', event.data);
-      if (event.source !== appFrame.contentWindow) return;
-
+      console.log('CAST: Meddelande mottaget', event.origin, event.data);
+    
+      if (!event.origin.endsWith('.script.googleusercontent.com')) return;
+    
       if (!event.data ||
           event.data.type !== 'PINGISTURNERING_UPDATE') return;
-
+    
       senasteTurneringsData = event.data.payload;
-
+    
+      console.log('CAST: Turneringsdata mottagen på GitHub-sidan');
+    
       skickaDataTillTV();
     });
 
