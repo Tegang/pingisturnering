@@ -106,7 +106,7 @@
     window.addEventListener('message', function(event) {
       console.log('CAST: Meddelande mottaget', event.origin, event.data);
     
-      if (!event.origin.endsWith('.script.googleusercontent.com')) return;
+      if (!event.origin.endsWith('script.googleusercontent.com')) return;
     
       if (!event.data ||
           event.data.type !== 'PINGISTURNERING_UPDATE') return;
