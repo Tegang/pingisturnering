@@ -75,18 +75,30 @@
     let senasteTurneringsData = null;
 
     function skickaDataTillTV() {
-      if (!senasteTurneringsData) return;
-
+      console.log('CAST: skickaDataTillTV startad');
+    
+      if (!senasteTurneringsData) {
+        console.log('CAST: Ingen turneringsdata finns');
+        return;
+      }
+    
       const session =
         cast.framework.CastContext.getInstance().getCurrentSession();
-
-      if (!session) return;
-
+    
+      if (!session) {
+        console.log('CAST: Ingen aktiv Cast-session');
+        return;
+      }
+    
+      console.log('CAST: Försöker skicka data till Chromecast');
+    
       session.sendMessage(
         NAMESPACE,
         JSON.stringify(senasteTurneringsData)
-      ).catch(function(error) {
-        console.error('Kunde inte skicka data till TV:', error);
+      ).then(function() {
+        console.log('CAST: Meddelandet skickades till Chromecast');
+      }).catch(function(error) {
+        console.error('CAST: Sändningsfel:', error);
       });
     }
 
