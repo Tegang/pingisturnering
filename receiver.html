@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pingisturnering TV</title>
+
+  <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
+
+  <style>
+    * { box-sizing: border-box; }
+
+    html, body {
+      margin: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #101d35;
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    main {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 3vw;
+    }
+
+    h1 {
+      font-size: 6vw;
+      margin: 0 0 25px;
+    }
+
+    p { font-size: 2.5vw; }
+
+    cast-media-player { display: none; }
+  </style>
+</head>
+
+<body>
+  <main>
+    <h1>PINGISTURNERING</h1>
+    <p>TV-mottagaren är startad</p>
+    <p id="status">Väntar på mobilanslutning...</p>
+  </main>
+
+  <cast-media-player></cast-media-player>
+
+  <script>
+    const NAMESPACE = 'urn:x-cast:se.tegang.pingisturnering';
+
+    const context =
+      cast.framework.CastReceiverContext.getInstance();
+
+    let turneringsData = null;
+
+    context.addCustomMessageListener(
+      NAMESPACE,
+      function(event) {
+        try {
+          turneringsData = typeof event.data === 'string'
+            ? JSON.parse(event.data)
+            : event.data;
+
+          document.getElementById('status').textContent =
+            'Turneringsdata mottagen!';
+
+          console.log('Turneringsdata:', turneringsData);
+
+        } catch (error) {
+          document.getElementById('status').textContent =
+            'Fel vid mottagning av turneringsdata.';
+          console.error(error);
+        }
+      }
+    );
+
+    context.start();
+  </script>
+</body>
+</html>
