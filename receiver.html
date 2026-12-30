@@ -8,7 +8,9 @@
   <script src="https://www.gstatic.com/cast/sdk/libs/caf_receiver/v3/cast_receiver_framework.js"></script>
 
   <style>
-    * { box-sizing: border-box; }
+    * {
+      box-sizing: border-box;
+    }
 
     html, body {
       margin: 0;
@@ -16,38 +18,28 @@
       height: 100%;
       overflow: hidden;
       background: #101d35;
-      color: white;
-      font-family: Arial, sans-serif;
     }
 
-    main {
+    iframe {
       width: 100%;
       height: 100%;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 3vw;
+      border: 0;
+      background: white;
     }
 
-    h1 {
-      font-size: 6vw;
-      margin: 0 0 25px;
+    cast-media-player {
+      display: none;
     }
-
-    p { font-size: 2.5vw; }
-
-    cast-media-player { display: none; }
   </style>
 </head>
 
 <body>
-  <main>
-    <h1>PINGISTURNERING</h1>
-    <p>TV-mottagaren är startad</p>
-    <p id="status">Väntar på mobilanslutning...</p>
-  </main>
+
+  <iframe
+    id="appFrame"
+    src="https://script.google.com/macros/s/AKfycbzMkylmkBC19T8fq4eed0c2QPv2dYZ2KA6ZEq6silJ--mPefIehQchIIFARgVW-y0Xi/exec?embedded=true"
+    allow="autoplay; screen-wake-lock">
+  </iframe>
 
   <cast-media-player></cast-media-player>
 
@@ -57,33 +49,47 @@
     const context =
       cast.framework.CastReceiverContext.getInstance();
 
+    const appFrame = document.getElementById('appFrame');
+
     let turneringsData = null;
+    let appLaddad = false;
+
+    function skickaTillAppen() {
+      if (!appLaddad || !turneringsData) return;
+
+      appFrame.contentWindow.postMessage({
+        type: 'PINGISTURNERING_TV_UPDATE',
+        payload: turneringsData
+      }, '*');
+
+      console.log('CAST TV: Turneringsdata skickad till appen');
+    }
+
+    appFrame.addEventListener('load', function() {
+      appLaddad = true;
+      skickaTillAppen();
+    });
 
     context.addCustomMessageListener(
       NAMESPACE,
       function(event) {
-        document.getElementById('status').textContent =
-          'MEDDELANDE NÅDDE TV-MOTTAGAREN!';
-    
-        console.log('CAST TV: Meddelande mottaget:', event.data);
-    
         try {
           turneringsData = typeof event.data === 'string'
             ? JSON.parse(event.data)
             : event.data;
-    
-          document.getElementById('status').textContent =
-            'TURNERINGSDATA MOTTAGEN!';
-    
+
+          console.log('CAST TV: Turneringsdata mottagen');
+
+          skickaTillAppen();
+
         } catch (error) {
-          document.getElementById('status').textContent =
-            'FEL VID TOLKNING AV DATA';
-          console.error(error);
+          console.error('CAST TV: Fel vid tolkning:', error);
         }
       }
     );
 
     context.start();
   </script>
+
 </body>
 </html>
