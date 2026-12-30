@@ -92,6 +92,7 @@
 
     // Ta emot turneringsdata från Apps Script-appen.
     window.addEventListener('message', function(event) {
+      console.log('CAST: Meddelande mottaget från iframe', event.data);
       if (event.source !== appFrame.contentWindow) return;
 
       if (!event.data ||
