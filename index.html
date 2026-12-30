@@ -104,16 +104,21 @@
 
     // Ta emot turneringsdata från Apps Script-appen.
     window.addEventListener('message', function(event) {
-      console.log('CAST: Meddelande mottaget', event.origin, event.data);
+      console.log('CAST: Meddelande mottaget');
+      console.log('CAST: Origin:', event.origin);
+      console.log('CAST: Typ:', event.data?.type);
     
-      if (!event.origin.endsWith('script.googleusercontent.com')) return;
+      const godkandOrigin =
+        event.origin.endsWith('script.googleusercontent.com');
     
-      if (!event.data ||
-          event.data.type !== 'PINGISTURNERING_UPDATE') return;
+      console.log('CAST: Origin godkänd:', godkandOrigin);
+    
+      if (!godkandOrigin) return;
+      if (event.data?.type !== 'PINGISTURNERING_UPDATE') return;
     
       senasteTurneringsData = event.data.payload;
     
-      console.log('CAST: Turneringsdata mottagen på GitHub-sidan');
+      console.log('CAST: Turneringsdata sparad på GitHub-sidan');
     
       skickaDataTillTV();
     });
