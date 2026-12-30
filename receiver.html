@@ -62,19 +62,22 @@
     context.addCustomMessageListener(
       NAMESPACE,
       function(event) {
+        document.getElementById('status').textContent =
+          'MEDDELANDE NÅDDE TV-MOTTAGAREN!';
+    
+        console.log('CAST TV: Meddelande mottaget:', event.data);
+    
         try {
           turneringsData = typeof event.data === 'string'
             ? JSON.parse(event.data)
             : event.data;
-
+    
           document.getElementById('status').textContent =
-            'Turneringsdata mottagen!';
-
-          console.log('Turneringsdata:', turneringsData);
-
+            'TURNERINGSDATA MOTTAGEN!';
+    
         } catch (error) {
           document.getElementById('status').textContent =
-            'Fel vid mottagning av turneringsdata.';
+            'FEL VID TOLKNING AV DATA';
           console.error(error);
         }
       }
