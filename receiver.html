@@ -71,13 +71,6 @@
     let turneringsData = null;
     let appLaddad = false;
 
-    window.addEventListener('message', function(event) {
-      if (event.data?.type === 'PINGISTURNERING_APP_RECEIVED') {
-        status('TV: Apps Script har tagit emot turneringsdata!');
-        console.log('CAST TV: Bekräftelse från Apps Script mottagen');
-      }
-    });
-
     function status(text) {
       debug.innerHTML = text;
     }
