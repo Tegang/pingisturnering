@@ -127,14 +127,7 @@
       }
     );
 
-    window.addEventListener('message', function(event) {
-      console.log('TV RECEIVER: Svar från iframe', event.origin, event.data);
     
-      status(
-        'TV: Svar från appens iframe mottaget.<br>' +
-        'Typ: ' + (event.data?.type || 'Okänt')
-      );
-    });
 
     context.start();
   </script>
