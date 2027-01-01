@@ -135,6 +135,13 @@
             'Typ: ' + (event.data?.type || 'Okänt')
           );
         });
+
+    context.addEventListener(
+      cast.framework.system.EventType.SHUTDOWN,
+      function() {
+        status('TV: Chromecast har stängt mottagarappen.');
+      }
+    );
     
     context.start();
   </script>
